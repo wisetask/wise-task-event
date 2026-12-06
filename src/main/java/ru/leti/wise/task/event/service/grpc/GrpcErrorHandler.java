@@ -17,7 +17,7 @@ public class GrpcErrorHandler {
 
     @GrpcExceptionHandler(BusinessException.class)
     public Status handleBusinessException(BusinessException e) {
-        log.error("Business exception: {}", e.getMessage(), e);
+        log.warn("Business exception: {}", e.getMessage());
         return processError(e);
     }
 
